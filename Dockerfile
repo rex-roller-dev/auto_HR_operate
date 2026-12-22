@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY environment_linux.yml .
-RUN conda env create -f environment_linux.yml
+RUN PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple/ PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 conda env create -f environment_linux.yml
 
 COPY . .
 
